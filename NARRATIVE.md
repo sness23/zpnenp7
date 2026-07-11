@@ -1,0 +1,82 @@
+# Narrative — how the conversation unfolded
+
+Chronological record of the research conversation, 2026-07-08 → 2026-07-10.
+
+## Round 1 — "You know the Langlands program, right? Has anyone linked it to P ≠ NP?"
+
+Answer after verification searches: **no direct theorem exists** — the honest summary is *shared tools, no shared theorems*. But one serious program deliberately imports the Langlands toolkit into complexity theory:
+
+- **Geometric Complexity Theory** (Mulmuley–Sohoni) attacks P vs NP via permanent-vs-determinant (VP vs VNP) using geometric invariant theory and representation theory of GL_n. Mulmuley explicitly argued (arXiv:0908.1936) that GCT's positivity hypotheses resemble Kazhdan–Lusztig positivity, proved via Deligne's Riemann Hypothesis over finite fields — the perverse-sheaf/étale-cohomology machinery that powers geometric Langlands. His timeline estimate: ~100 years.
+- Caveat: Bürgisser–Ikenmeyer–Panova (2016) proved *occurrence obstructions* cannot separate permanent from determinant; the program survives via multiplicity obstructions.
+- Weaker bridges: Edixhoven–Couveignes (computing modular-form coefficients in poly time — complexity applied *to* Langlands objects), and the hidden subgroup problem (Langlands-flavored harmonic analysis, no actual Langlands machinery).
+- Why the gap: P≠NP's barriers (relativization, natural proofs, algebrization) are what pushed Mulmuley to non-constructive algebraic geometry; no complexity statement equivalent to a Langlands conjecture is known.
+
+## Round 2 — "Let's look for connections between GCT and Subset Sum"
+
+Initial hunch: Subset Sum appears inside GCT's hardness proofs. Verification against paper full texts gave a **mixed picture — two corrections and three real threads**:
+
+**Corrections (hunches that were wrong):**
+1. Ikenmeyer–Mulmuley–Walter's NP-hardness of Kronecker positivity reduces from **3D Matching**, not Subset Sum (verified in paper text).
+2. Fischer–Ikenmeyer's NP-hardness of plethysm positivity reduces from **2D X-Ray tomography**, not Subset Sum (verified in paper text).
+
+**Real threads:**
+1. **Narayanan's Knapsack reduction**: computing Littlewood–Richardson coefficients is #P-hard *under binary encoding via Knapsack* — the most literal link. (Unary case: via counting 2×k contingency tables through Knuth's RSK correspondence.)
+2. **Subset-sum axioms in proof complexity**: the Ideal Proof System (Grochow–Pitassi) connects proof-size lower bounds to VP≠VNP, and the canonical hard instances are subset-sum axioms (Σaᵢxᵢ − t has no Boolean root) — FSTW 2016 onward.
+3. **Conceptual**: Subset Sum = coefficient extraction from the tiny circuit ∏(1+z^{aᵢ}); pseudo-polynomial DP = small algebraic branching program; VP/VNP's "easy circuit, hard coefficient" phenomenon.
+
+## Round 3 — "Keep going"
+
+Deepened all threads; the **knapsack phase diagram** crystallized as the central insight:
+
+- GCT's structure constants are (signed) lattice-point counts — multidimensional knapsack counting with cancellation.
+- The complexity landscape matches knapsack regime-for-regime: saturation ↔ LP-exactness (LR positivity in P via Knutson–Tao); bounded rows ↔ fixed dimension (Barvinok/Lenstra, Christandl–Doran–Walter); holes/saturation-failure ↔ NP-hardness (IMW); stretched coefficients ↔ moment-polytope membership in NP∩coNP (BCMW).
+- **GCT VI** turned out to formulate the program's endgame *as* saturated/positive integer programming — GCT's success criterion is literally "prove these knapsack-type problems live in the easy phase."
+- Also verified: characters PP-complete (Ikenmeyer–Pak–Panova, via a #CircuitSAT→#3DM→#4DM→#SetPartition chain — third correction: not numerical Partition); reduced Kroneckers as hard as full ones; quantum results (Kronecker in #BQP, positivity in QMA — Bravyi et al. 2024); fine-grained × GCT confirmed unexplored.
+
+## Round 4 — "Keep going and document everything"
+
+Wrote the single-page survey `~/data/vaults/docs/ANALYSIS-gct-subset-sum-langlands.md` with all threads, tables, corrections, and sources.
+
+## Round 5 — "Keep going"
+
+New threads closed:
+- **Parametric complexity discovered as Thread 5** — the deepest answer: GCT grew out of Mulmuley's 1999 P≠NC-without-bit-operations theorem, whose engine converts *parametric complexity* (breakpoints of the optimal-value curve) into unconditional parallel lower bounds; Carstensen's 1983 thesis proved parametric knapsack has exponentially many breakpoints.
+- Multiplicity obstructions status: first toy win (Dörfler–Ikenmeyer–Panova 2019/2020).
+- QMA-completeness of Kronecker positivity: still open.
+- Excluded a fringe spin-glass "knapsack lower bound" paper (arXiv:2506.12080) with an explanatory note.
+
+## Round 6 — "Keep going, write more docs, make a vault at ~/data/vaults/zpnenp"
+
+Created the **13-note research vault** (INDEX, background pair, five core-thread notes, three frontier notes, open-problems, reading-list, people-map), with verified reading list (Aaronson's survey, Landsberg's book, Panova's surveys, Wigderson, Bürgisser 2024) and the observation that the three research communities involved are socially disjoint.
+
+## Round 7 — "Keep going" (the primary-source deep dive)
+
+Obtained **Mulmuley 1999 full text** (free mirror) and grepped it:
+- **Plot twist**: knapsack appears once — on the *easy* side. ε-approximate knapsack ∈ SP (strongly polynomial, no bit ops) via Ibarra–Kim. No knapsack lower bound is claimed anywhere in the paper; an earlier search-synthesis claim to the contrary was **corrected** in the vault.
+- Extracted **Theorem 3.3 verbatim** (the parametric→parallel transfer theorem) and Definition 3.1 (bitsize counts both coefficients *and breakpoint coordinates*).
+- Verified **knapsack fits the framework**: homogeneous ✓ (scaling profits+weights+capacity scales the optimum), convex piecewise-linear value function ✓ (max of finitely many linear functions).
+- Open problem #6 reduced to one lemma: *is φ_knapsack(n, poly(n)) exponential?*
+
+## Round 8 — "Give me info on Carstensen's thesis, I'll try to find it"
+
+- Full citation assembled: Patricia J. Carstensen, *The Complexity of Some Problems in Parametric Linear and Combinatorial Programming*, PhD, University of Michigan, 1983; advisor **Katta G. Murty** (whose own 1980 parametric-LP construction is Theorem 3.5(1) in Mulmuley's paper — student extended advisor).
+- Found it digitized on UM's Deep Blue (handle 2027.42/159350).
+
+## Round 9 — "I can't find the PDF"
+
+- Mystery solved: the Deep Blue PDF is **UM-restricted**; its filename `8314249.pdf` leaks the **ProQuest order number**.
+- Better: discovered via the 2025 linear-parametric-optimization survey (arXiv:2501.11544, §4.5.1) that **the knapsack result is in her journal paper** (Math. Programming 26:64–75, 1983) — easier to obtain than the thesis.
+- Extracted her precise statements from the survey: breakpoints **exponential in the number of items** (journal abstract: 2^Ω(√n)) even with positive costs on a compact interval; but **linear in n** for integer coefficients bounded by a constant M — so the exponential construction needs coefficients of growing magnitude (consistent with poly bitsize, but unconfirmed).
+
+## Round 10 — "Keep going" (the precedent round)
+
+Hunted for the construction's bitsize in free secondary sources:
+- 2025 survey: no construction details.
+- Disser et al. 2024 (exponential shadow-path constructions for simplex pivot rules): does **not** cite Carstensen; admits its own coefficients "may blow up in size" — bitsize-hardening exponential shadows is a live technical theme.
+- Röglin's smoothed-analysis notes: the classic pᵢ=wᵢ=2ⁱ instance gives exponential *Pareto sets* at poly bitsize — but those points are collinear, so **exponential Pareto sets are cheap; exponential shadows (= breakpoints) are not**.
+- **The decisive find** (Gajjar–Radhakrishnan full text): Carstensen's shortest-path result was **φ(n, ∞)** — bitsize-oblivious — and the hardening to φ(n, O(log³n)) was Mulmuley–Shah's separate CCC 2001 contribution, later extended to planar graphs with an explicit PRAM corollary.
+- **Conclusion**: her knapsack construction is likely bitsize-oblivious as published, and nobody has hardened it. Open problem #6 is exactly: **do a Mulmuley–Shah for knapsack**. Geometric formulation: construct poly-bitsize integral data whose knapsack-hull 2D shadow has exponentially many vertices (the budget constraint is essential — the unconstrained shadow is a zonogon with ≤ 2n vertices).
+
+## Round 11 — /zlog + this write-out
+
+Session logged to `~/data/vaults/log/LOG-2026-07-10.md`; this repo written as the complete standalone record.

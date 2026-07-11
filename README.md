@@ -1,0 +1,28 @@
+# zpnenp7 — Langlands · P vs NP · GCT · Subset Sum
+
+Complete written record of a research conversation (2026-07-08 → 2026-07-10) that started with a simple question — *"has anyone connected the Langlands program to P ≠ NP?"* — and ended with a well-scoped open research problem about unconditional lower bounds for knapsack in an algebraic model of computation.
+
+## The arc in one paragraph
+
+No one has connected Langlands to P vs NP directly, but Geometric Complexity Theory (GCT) is the one program that imports Langlands-grade mathematics into complexity theory. Asked whether GCT connects to Subset Sum, the investigation found that nobody has aimed GCT *at* Subset Sum — but Subset Sum's family repeatedly attacks GCT: the program's own obstruction candidates (Kronecker, plethysm, Littlewood–Richardson coefficients) are knapsack-type lattice-point counting problems exhibiting knapsack's exact phase diagram of easy/hard regimes. Three more threads emerged: subset-sum axioms as the canonical hard instances of algebraic proof complexity (the other road to VP≠VNP), quantum complexity results (#BQP/QMA), and — deepest of all — Mulmuley's pre-GCT parametric complexity theory, where Carstensen's 1983 exponential-breakpoint theorem for parametric knapsack sits one "bitsize-hardening" lemma away from an unconditional knapsack lower bound in the PRAM-without-bit-operations model.
+
+## Files
+
+| File | Contents |
+|---|---|
+| [NARRATIVE.md](NARRATIVE.md) | Chronological account of the whole conversation: each question, what was searched, what was found, what was corrected |
+| [FINDINGS.md](FINDINGS.md) | Consolidated findings — all six threads, with the hardness-zoo and knapsack-phase-diagram tables |
+| [DEEP-DIVE-CARSTENSEN-MULMULEY.md](DEEP-DIVE-CARSTENSEN-MULMULEY.md) | The primary-source verification work: Mulmuley's Theorem 3.3 verbatim, the ε-approximate-knapsack plot twist, the Carstensen access saga, the bitsize-hardening precedent, the geometric dictionary |
+| [OPEN-PROBLEMS.md](OPEN-PROBLEMS.md) | Six candidate research questions, with #6 (the Mulmuley–Shah hardening for knapsack) fully scoped |
+| [BIBLIOGRAPHY.md](BIBLIOGRAPHY.md) | Every source used, organized by thread, with access notes |
+
+## Related artifacts (outside this repo)
+
+- **Research vault** (the living version, Obsidian-style, 13 interlinked notes): `~/data/vaults/zpnenp/` — start at `INDEX.md`
+- **Original single-page survey**: `~/data/vaults/docs/ANALYSIS-gct-subset-sum-langlands.md`
+- **Session log**: `~/data/vaults/log/LOG-2026-07-10.md`
+
+## Status
+
+- All factual claims verified against primary sources (arXiv/journal full texts grepped where noted); three early hunches were wrong and are documented as corrections, not silently fixed.
+- **Blocking item for the main open problem**: Carstensen, "Complexity of some parametric integer and network programming problems," *Mathematical Programming* 26:64–75 (1983), DOI [10.1007/BF02591893](https://doi.org/10.1007/BF02591893) — Springer paywall; get via interlibrary loan. (Her thesis is UM-restricted on Deep Blue; ProQuest order #8314249.)

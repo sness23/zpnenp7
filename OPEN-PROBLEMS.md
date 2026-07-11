@@ -1,0 +1,35 @@
+# Open problems
+
+Six candidate research questions distilled from the investigation, ordered roughly by concreteness (most actionable first).
+
+## 1. The Mulmuley–Shah hardening for knapsack ⭐ (most concrete)
+
+**Question**: Is φ_knapsack(n, poly(n)) = 2^Ω(n^δ)? — i.e., is there a parametric 0/1-knapsack construction with profits affine in λ, *integral* data of *polynomial bitsize* (including the breakpoint coordinates), and exponentially many breakpoints?
+
+**Status**: Carstensen (1983) proved the bitsize-oblivious version (exponential breakpoints; journal headline 2^Ω(√n)); her constant-magnitude upper bound (linear breakpoints for costs in [−M,M], M constant) shows growing coefficients are necessary. The precedent exists: Mulmuley–Shah (CCC 2001) did exactly this hardening for her shortest-path construction (φ(n,∞) → φ(n, O(log³n))). Nobody has done knapsack.
+
+**Payoff**: via Mulmuley's Theorem 3.3 (framework fit verified — homogeneous, convex), an **unconditional** lower bound: exact decision knapsack has no polylog-time poly-processor algorithm in the PRAM model without bit operations at poly bitlengths, while ε-approximate knapsack ∈ SP (Ibarra–Kim). Geometric formulation to guide the construction: poly-bitsize integral (w, K, a, b) whose knapsack-hull 2D shadow has 2^Ω(n^δ) vertices; the budget constraint is essential (unconstrained shadow = zonogon, ≤ 2n vertices).
+
+**Blocking item**: Carstensen's journal paper — Math. Programming 26:64–75 (1983), DOI 10.1007/BF02591893 (ILL).
+
+**Follow-ons**: same question for decision Subset Sum (feasibility — needs a threshold reformulation to fit the homogeneous framework) and k-SUM; whether the Pellissier–Seiller semantic framework absorbs fine-grained statements (algebraic-model analogue of the SETH-based Subset Sum bound).
+
+## 2. Fine-grained GCT
+
+Can occurrence/multiplicity obstructions prove any *concrete polynomial* lower bound (even n²) for an explicit problem? Candidate target: k-SUM's algebraic avatar — the degree-k elementary-symmetric slice of ∏(1+xᵢz). Unlike general subset-sum polynomials, e_k *is* symmetry-rich, so the symmetry-characterization obstacle may be avoidable. Nothing published connects 3SUM/k-SUM conjectures to GCT (verified July 2026). Honest counterweight: fine-grained conjectures live in bit-model RAM; GCT in algebraic models — bridging needs either algebraic analogues of the conjectures or transfer theorems à la Mulmuley (problem #1 is the prototype).
+
+## 3. The saturation boundary
+
+GCT VI's saturated-IP paradigm is open for Kronecker subfamilies. Which families beyond bounded-rows admit saturation-like theorems putting positivity in P? Where exactly is the boundary between Pak–Panova's O(log N) bounded-row regime and IMW's NP-hardness — number of rows? partition shape? This is the "which phase does the coefficient live in" question, and it's where the flip's remaining hope is concentrated (stretched/asymptotic positivity ∈ NP∩coNP via moment polytopes).
+
+## 4. BVP ↔ GCT: linking the conditional worlds
+
+The Binary Value Principle connects IPS lower bounds to the Shub–Smale τ-conjecture; Mulmuley's GCT-RH paper connects GCT's positivity hypotheses to the finite-field Riemann Hypothesis. Both routes run through "integers/polynomials with small circuits." Is there any formal implication between the two conditional worlds? A theorem "GCT positivity hypotheses ⟹ BVP is hard for IPS" (or the converse) would unify the two roads to VP≠VNP.
+
+## 5. A quantum flip?
+
+Kronecker positivity is NP-hard and in QMA; **QMA-completeness is open**. (a) Is it QMA-complete? (b) If positivity ∈ BQP for the specific families GCT needs, does a "quantum flip" — quantum-verifiable obstructions — become a coherent program? Nobody has formulated what that would even mean.
+
+## 6. Which phase do plethysms fall in?
+
+Schubert coefficients dropped below NP-hardness via arithmetic-geometry tools (AM∩coAM under GRH; BPP positivity, 2025). Do the plethysm subfamilies GCT actually needs (multiplicities in coordinate rings of det/perm orbit closures) admit similar AM∩coAM / BPP results, or are they stuck in the NP-hard phase with general plethysms? Each past "easy phase" discovery (Knutson–Tao for LR; Pak–Robichaux for Schubert) reshaped its subfield.
