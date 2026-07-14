@@ -63,6 +63,10 @@ A Mulmuley–Shah-style hardening needs, abstractly:
 
 **A precedent for porting into a rigid setting.** Gajjar–Radhakrishnan (arXiv:1811.05115) re-engineered the MS construction under a *planarity* constraint — less topological freedom, same bounds. Their paper is the closest existing example of "redo the construction where the design surface is constrained" and is freely available; worth mining for how they compensated for lost freedom before attempting the fully rigid (numbers-only) knapsack version.
 
+## Postscript (2026-07-13): the checklist was run — and the answer voids §5's threat scenario
+
+Carstensen's paper arrived and was verified the same day ([CARSTENSEN-1983-VERIFIED.md](CARSTENSEN-1983-VERIFIED.md)). Neither the hope nor the threat scenario was right, and the §5 capacity-coupling speculation was wrong in an instructive way (preserved per repo convention): her construction has **no levels at all** — a one-shot binary encoding builds the 2ⁿ-slope envelope inside a min-cut problem, and constraint *aggregation* (not capacity coupling) transports it into knapsack format at bit-length O(m). The MS machinery below is therefore **unnecessary for the base knapsack result**; it remains the relevant toolkit for the 2^Ω(m)-breakpoints upgrade (Carstensen's own open question (2)), for Subset Sum feasibility, and for k-SUM.
+
 ## 6. Reading checklist for Carstensen 1983 (when the ILL copy arrives)
 
 1. **Level structure** of her parametric-knapsack construction: how many levels, what branching per level (does 2^Ω(√n) come from ~√n levels of constant branching, or another shape?).

@@ -15,6 +15,7 @@ No one has connected Langlands to P vs NP directly, but Geometric Complexity The
 | [DEEP-DIVE-CARSTENSEN-MULMULEY.md](DEEP-DIVE-CARSTENSEN-MULMULEY.md) | The primary-source verification work: Mulmuley's Theorem 3.3 verbatim, the ε-approximate-knapsack plot twist, the Carstensen access saga, the bitsize-hardening precedent, the geometric dictionary |
 | [OPEN-PROBLEMS.md](OPEN-PROBLEMS.md) | Six candidate research questions, with #1 (the Mulmuley–Shah hardening for knapsack) fully scoped |
 | [TECHNIQUE-MULMULEY-SHAH.md](TECHNIQUE-MULMULEY-SHAH.md) | Full-text extraction of the Mulmuley–Shah bitsize-hardening technique: the construction mechanism by mechanism, the transferable template, what breaks for knapsack, and the reading checklist for Carstensen 1983 |
+| [CARSTENSEN-1983-VERIFIED.md](CARSTENSEN-1983-VERIFIED.md) | **The payoff**: Carstensen's paper obtained and verified — her knapsack construction is natively poly-bitsize (Corollary 3), so the "one lemma" of open problem #1 was already proved in 1983; the unconditional PRAM lower bound is assembled modulo write-up caveats |
 | [BIBLIOGRAPHY.md](BIBLIOGRAPHY.md) | Every source used, organized by thread, with access notes |
 
 ## Related artifacts (outside this repo)
@@ -26,4 +27,4 @@ No one has connected Langlands to P vs NP directly, but Geometric Complexity The
 ## Status
 
 - All factual claims verified against primary sources (arXiv/journal full texts grepped where noted); three early hunches were wrong and are documented as corrections, not silently fixed.
-- **Blocking item for the main open problem**: Carstensen, "Complexity of some parametric integer and network programming problems," *Mathematical Programming* 26:64–75 (1983), DOI [10.1007/BF02591893](https://doi.org/10.1007/BF02591893) — Springer paywall; get via interlibrary loan. (Her thesis is UM-restricted on Deep Blue; ProQuest order #8314249.)
+- **Former blocking item — RESOLVED 2026-07-13**: Carstensen, "Complexity of some parametric integer and network programming problems," *Mathematical Programming* 26:64–75 (1983), DOI [10.1007/BF02591893](https://doi.org/10.1007/BF02591893) — full text obtained and verified (`carstensen1983.pdf`). Result: her knapsack construction is **natively poly-bitsize**; the hardening open problem #1 asked for was already in her Corollary 3. See [CARSTENSEN-1983-VERIFIED.md](CARSTENSEN-1983-VERIFIED.md).

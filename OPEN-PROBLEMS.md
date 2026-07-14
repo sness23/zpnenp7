@@ -10,7 +10,7 @@ Six candidate research questions distilled from the investigation, ordered rough
 
 **Payoff**: via Mulmuley's Theorem 3.3 (framework fit verified — homogeneous, convex), an **unconditional** lower bound: exact decision knapsack has no polylog-time poly-processor algorithm in the PRAM model without bit operations at poly bitlengths, while ε-approximate knapsack ∈ SP (Ibarra–Kim). Geometric formulation to guide the construction: poly-bitsize integral (w, K, a, b) whose knapsack-hull 2D shadow has 2^Ω(n^δ) vertices; the budget constraint is essential (unconstrained shadow = zonogon, ≤ 2n vertices).
 
-**Blocking item**: Carstensen's journal paper — Math. Programming 26:64–75 (1983), DOI 10.1007/BF02591893 (ILL).
+**Blocking item**: ~~Carstensen's journal paper — Math. Programming 26:64–75 (1983), DOI 10.1007/BF02591893 (ILL).~~ **Obtained and verified 2026-07-13 — and the answer is YES, by her own Corollary 3**: the construction is natively poly-bitsize (integral data ≤ 4^m, integer breakpoints of magnitude < 2^n), giving φ_knapsack(m, O(m)) = 2^Ω(√m) with no hardening needed. See [CARSTENSEN-1983-VERIFIED.md](CARSTENSEN-1983-VERIFIED.md) for the verification, the remaining write-up caveats, and the successor problem (her open question (2): upgrade 2^Ω(√m) to 2^Ω(m), which would lift the PRAM bound from m^{1/4} to √m).
 
 **Follow-ons**: same question for decision Subset Sum (feasibility — needs a threshold reformulation to fit the homogeneous framework) and k-SUM; whether the Pellissier–Seiller semantic framework absorbs fine-grained statements (algebraic-model analogue of the SETH-based Subset Sum bound).
 

@@ -33,6 +33,6 @@ The **thread numbering (0–6) is shared across FINDINGS.md, BIBLIOGRAPHY.md, an
 - Original single-page survey: `~/data/vaults/docs/ANALYSIS-gct-subset-sum-langlands.md`
 - Session log: `~/data/vaults/log/LOG-2026-07-10.md`
 
-## Known blocking item
+## Former blocking item (resolved 2026-07-13)
 
-Carstensen, *Math. Programming* 26:64–75 (1983), DOI 10.1007/BF02591893, is behind Springer's paywall (thesis is UM-restricted; ProQuest #8314249) — needed to verify the exact form of her exponential-breakpoint construction for open problem #1. Obtain via interlibrary loan; don't present her construction details as verified until the full text is in hand.
+Carstensen, *Math. Programming* 26:64–75 (1983), DOI 10.1007/BF02591893, was obtained and verified — see CARSTENSEN-1983-VERIFIED.md. Her knapsack construction is natively poly-bitsize, so open problem #1's "one lemma" is answered affirmatively by her Corollary 3; what remains are the write-up caveats listed in that file (M-integrality bookkeeping, Theorem 3.3 formatting check, final novelty sweep). The PDF (`carstensen1983.pdf`) is kept in the repo **untracked** — it is Springer-copyrighted, so do not commit or publish it; the durable archive copy lives in the vault's `papers/`.

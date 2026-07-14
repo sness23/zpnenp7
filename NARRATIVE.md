@@ -80,3 +80,11 @@ Hunted for the construction's bitsize in free secondary sources:
 ## Round 11 — /zlog + this write-out
 
 Session logged to `~/data/vaults/log/LOG-2026-07-10.md`; this repo written as the complete standalone record.
+
+## Round 12 (2026-07-13) — "whats next" → the Mulmuley–Shah technique extraction
+
+While waiting on the Carstensen ILL, executed the highest-value unblocked step: obtained the **full Mulmuley–Shah text** (the author copy at Shah's UChicago page is the complete 15-page JCSS version — its broken PDF metadata claims 6 pages, which had hidden the construction sections), plus Shah's 114-page thesis (grepped: **no knapsack content** — confirming the hardening was never attempted) and the blocking-flows TR. Wrote [TECHNIQUE-MULMULEY-SHAH.md](TECHNIQUE-MULMULEY-SHAH.md): the interval-oblivious gadget, the λ/N-rescaling, the K-ladder, the bitsize formula (≈ levels² × log per-level multiplier), the transferable template, and a six-point reading checklist for Carstensen. Fixed the "CCC 2001" citation slip (actual: CCC 2000 / JCSS 2001).
+
+## Round 13 (2026-07-13) — "i got it!" — Carstensen falls, and the problem inverts
+
+The user obtained the Carstensen PDF. Read in full, key pages verified visually (OCR mangles exponents). **The plot twist inverting Round 10's conclusion**: her *knapsack* construction (unlike her shortest-path one) is **natively poly-bitsize** — a one-shot binary encoding (source-arc slopes 2^{j−1}, line costs −2^{i+j−3}) builds a 2ⁿ-slope envelope in a min-cut problem with breakpoints at consecutive integers; Rosenberg aggregation (weights ≤ 4^m) transports it into inequality-form knapsack with positive data (her Corollary 3). So φ_knapsack(m, O(m)) = 2^Ω(√m) **was proved in 1983**, and open problem #1's "one lemma" needs no new construction — the unconditional PRAM-without-bit-ops bound (no o(m^{1/4}) time with 2^{o(m^{1/4})} processors for exact decision knapsack, vs ε-approximate ∈ SP) is assembled modulo write-up caveats. The §5 capacity-coupling speculation in the technique note was wrong (corrected, preserved); the MS machinery is now aimed at the successor problem — Carstensen's own 1983 open question (2): 2^Ω(m) breakpoints. Full verification: [CARSTENSEN-1983-VERIFIED.md](CARSTENSEN-1983-VERIFIED.md).
