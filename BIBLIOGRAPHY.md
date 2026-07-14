@@ -54,7 +54,9 @@ Every source used in the investigation, organized by thread. ✓ = full text obt
 - Mulmuley, *Lower Bounds in a Parallel Model without Bit Operations*, SIAM J. Comput. 28(4):1460–1509 (1999) ✓ — free mirror: https://brunoloff.wordpress.com/wp-content/uploads/2015/02/mulmuley.pdf
 - **Carstensen, P.J.**, *Complexity of some parametric integer and network programming problems*, Math. Programming 26(1):64–75 (1983) — DOI 10.1007/BF02591893 ⟵ **the blocking document** (Springer paywall; ILL)
 - **Carstensen, P.J.**, *The Complexity of Some Problems in Parametric Linear and Combinatorial Programming*, PhD thesis, Univ. Michigan, 1983; advisor Katta G. Murty — Deep Blue handle 2027.42/159350 (**UM-restricted**; ProQuest order #8314249)
-- Mulmuley–Shah, *A lower bound for the shortest path problem*, CCC 2000/2001 (the bitsize-hardening precedent: φ(n, O(log³n)) = n^Ω(log n))
+- Mulmuley–Shah, *A lower bound for the shortest path problem*, CCC 2000 (pp. 14–21) / JCSS 63(2):253–267 (2001) ✓ — author copy (full 15-page JCSS version; PDF metadata falsely reports 6 pages — use pdftotext): https://people.cs.uchicago.edu/~pradyut/papers/path.pdf (the bitsize-hardening precedent: φ(n, O(log³n)) = n^Ω(log n); technique extracted in [TECHNIQUE-MULMULEY-SHAH.md](TECHNIQUE-MULMULEY-SHAH.md))
+- Shah, *Lower Bounds for Parallel Computation*, PhD thesis, U. Chicago, 114 pp. ✓ — https://people.cs.uchicago.edu/~pradyut/papers/thesis.pdf (no knapsack content — confirms the hardening was never attempted)
+- Mulmuley–Shah, *A lower bound on computing blocking flows in graphs*, tech report ✓ — https://people.cs.uchicago.edu/~pradyut/papers/blocking.pdf
 - Gajjar–Radhakrishnan, *Parametric shortest paths in planar graphs* ✓ — https://arxiv.org/abs/1811.05115 (states the φ(n,∞) vs φ(n, O(log³n)) history; planar extension; explicit PRAM claim)
 - Pellissier–Seiller, *Unifying lower bounds for algebraic machines, semantically* ✓ — https://arxiv.org/abs/1811.06787 ; 2020 version: https://arxiv.org/abs/2002.10888
 - Murty, *Computational complexity of parametric linear programming*, Math. Prog. 19:213–219 (1980)

@@ -13,7 +13,8 @@ No one has connected Langlands to P vs NP directly, but Geometric Complexity The
 | [NARRATIVE.md](NARRATIVE.md) | Chronological account of the whole conversation: each question, what was searched, what was found, what was corrected |
 | [FINDINGS.md](FINDINGS.md) | Consolidated findings — all six threads, with the hardness-zoo and knapsack-phase-diagram tables |
 | [DEEP-DIVE-CARSTENSEN-MULMULEY.md](DEEP-DIVE-CARSTENSEN-MULMULEY.md) | The primary-source verification work: Mulmuley's Theorem 3.3 verbatim, the ε-approximate-knapsack plot twist, the Carstensen access saga, the bitsize-hardening precedent, the geometric dictionary |
-| [OPEN-PROBLEMS.md](OPEN-PROBLEMS.md) | Six candidate research questions, with #6 (the Mulmuley–Shah hardening for knapsack) fully scoped |
+| [OPEN-PROBLEMS.md](OPEN-PROBLEMS.md) | Six candidate research questions, with #1 (the Mulmuley–Shah hardening for knapsack) fully scoped |
+| [TECHNIQUE-MULMULEY-SHAH.md](TECHNIQUE-MULMULEY-SHAH.md) | Full-text extraction of the Mulmuley–Shah bitsize-hardening technique: the construction mechanism by mechanism, the transferable template, what breaks for knapsack, and the reading checklist for Carstensen 1983 |
 | [BIBLIOGRAPHY.md](BIBLIOGRAPHY.md) | Every source used, organized by thread, with access notes |
 
 ## Related artifacts (outside this repo)

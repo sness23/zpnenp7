@@ -74,8 +74,8 @@ Hunted for the construction's bitsize in free secondary sources:
 - 2025 survey: no construction details.
 - Disser et al. 2024 (exponential shadow-path constructions for simplex pivot rules): does **not** cite Carstensen; admits its own coefficients "may blow up in size" — bitsize-hardening exponential shadows is a live technical theme.
 - Röglin's smoothed-analysis notes: the classic pᵢ=wᵢ=2ⁱ instance gives exponential *Pareto sets* at poly bitsize — but those points are collinear, so **exponential Pareto sets are cheap; exponential shadows (= breakpoints) are not**.
-- **The decisive find** (Gajjar–Radhakrishnan full text): Carstensen's shortest-path result was **φ(n, ∞)** — bitsize-oblivious — and the hardening to φ(n, O(log³n)) was Mulmuley–Shah's separate CCC 2001 contribution, later extended to planar graphs with an explicit PRAM corollary.
-- **Conclusion**: her knapsack construction is likely bitsize-oblivious as published, and nobody has hardened it. Open problem #6 is exactly: **do a Mulmuley–Shah for knapsack**. Geometric formulation: construct poly-bitsize integral data whose knapsack-hull 2D shadow has exponentially many vertices (the budget constraint is essential — the unconstrained shadow is a zonogon with ≤ 2n vertices).
+- **The decisive find** (Gajjar–Radhakrishnan full text): Carstensen's shortest-path result was **φ(n, ∞)** — bitsize-oblivious — and the hardening to φ(n, O(log³n)) was Mulmuley–Shah's separate contribution (CCC 2000 / JCSS 2001 — "CCC 2001" in earlier drafts was a citation slip), later extended to planar graphs with an explicit PRAM corollary.
+- **Conclusion**: her knapsack construction is likely bitsize-oblivious as published, and nobody has hardened it. Open problem #6 (renumbered to **#1** in the final OPEN-PROBLEMS.md ordering) is exactly: **do a Mulmuley–Shah for knapsack**. Geometric formulation: construct poly-bitsize integral data whose knapsack-hull 2D shadow has exponentially many vertices (the budget constraint is essential — the unconstrained shadow is a zonogon with ≤ 2n vertices).
 
 ## Round 11 — /zlog + this write-out
 
