@@ -16,6 +16,8 @@ The five files are views of the same investigation, organized differently:
 - **DEEP-DIVE-CARSTENSEN-MULMULEY.md** — primary-source verification for Thread 5 (Mulmuley 1999 Theorem 3.3 verbatim, the Carstensen access saga, the bitsize-hardening precedent).
 - **OPEN-PROBLEMS.md** — six research questions distilled from the threads, ordered by concreteness; #1 (Mulmuley–Shah hardening for knapsack) is the fully scoped one.
 - **TECHNIQUE-MULMULEY-SHAH.md** — full-text extraction of the Mulmuley–Shah bitsize-hardening technique (the template for open problem #1), with the reading checklist for Carstensen 1983.
+- **CARSTENSEN-1983-VERIFIED.md** — verification of Carstensen's paper against its full text: her Corollary 3 is natively poly-bitsize, resolving open problem #1's lemma.
+- **DRAFT-KNAPSACK-PRAM-NOTE.md** — paper-style draft of the resulting theorem (unconditional m^{1/4} PRAM-without-bit-ops bound for exact knapsack), with the completed novelty sweep and the ART_n successor problem.
 - **BIBLIOGRAPHY.md** — every source, organized by thread, with access notes.
 
 The **thread numbering (0–6) is shared across FINDINGS.md, BIBLIOGRAPHY.md, and OPEN-PROBLEMS.md** — keep it consistent when editing any of them. NARRATIVE.md is organized by conversation *rounds* instead.

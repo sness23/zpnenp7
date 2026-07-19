@@ -39,6 +39,8 @@ Plugging into Mulmuley's Theorem 3.3 (framework fit verified in DEEP-DIVE-CARSTE
 
 Charming closure: Carstensen's own final remark (p. 74) already proves the parametric version of this split — an ε-accurate heuristic (she cites Ibarra–Kim 1975) can approximate the curve pointwise but must be invoked ≥ 2ⁿ times to trace it, because ε-accuracy forces the approximation to change at every slope change. She saw the approximate/exact tension in 1983; Mulmuley's model makes it a theorem about parallel time.
 
+> **Update 2026-07-19: all four caveats below are now closed** — the M-integrality bookkeeping is done as a lemma, the Thm 3.3 fine print (Def 3.1's four conditions, threshold decision format, Cor 3.4) is verified against Mulmuley's §3 full text, and the novelty sweep is complete (all nine papers co-citing Carstensen 1983 and Mulmuley 1999/1997 checked; none states the result; closest is Hrubeš–Yehudayoff CCC 2021, who explicitly avoid the bitsize parameter). See [DRAFT-KNAPSACK-PRAM-NOTE.md](DRAFT-KNAPSACK-PRAM-NOTE.md).
+
 ## Caveats before this is claimed anywhere
 
 1. **M's integrality/magnitude** (Cor. 3): M = L/(W₀−C) need not be integral; take any integer M ≥ ⌈L/(W₀−C)⌉ (W₀−C ≥ 1 by integrality; L ≤ 2^O(n)·poly(m), so v′ stays ≤ 2^O(m)). One paragraph of bookkeeping in a write-up; she asserts "still 2ⁿ−1 breakpoints" — re-derive (curve translates by the constant MW₀ ⇒ breakpoints preserved exactly).

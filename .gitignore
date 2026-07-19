@@ -1,3 +1,4 @@
-# Springer-copyrighted paper — keep local only, never commit/publish (see CLAUDE.md).
-# Durable archive copy: ~/data/vaults/zpnenp/papers/
-carstensen1983.pdf
+# Paper PDFs — keep local only, never commit/publish (mixed copyright:
+# carstensen1983.pdf is Springer-paywalled; the rest are author/arXiv copies
+# whose redistribution rights vary). Durable archive: ~/data/vaults/zpnenp/papers/
+*.pdf

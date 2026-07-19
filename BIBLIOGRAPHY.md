@@ -58,6 +58,9 @@ Every source used in the investigation, organized by thread. ✓ = full text obt
 - Shah, *Lower Bounds for Parallel Computation*, PhD thesis, U. Chicago, 114 pp. ✓ — https://people.cs.uchicago.edu/~pradyut/papers/thesis.pdf (no knapsack content — confirms the hardening was never attempted)
 - Mulmuley–Shah, *A lower bound on computing blocking flows in graphs*, tech report ✓ — https://people.cs.uchicago.edu/~pradyut/papers/blocking.pdf
 - Gajjar–Radhakrishnan, *Parametric shortest paths in planar graphs* ✓ — https://arxiv.org/abs/1811.05115 (states the φ(n,∞) vs φ(n, O(log³n)) history; planar extension; explicit PRAM claim)
+- **Hrubeš–Yehudayoff**, *Shadows of Newton Polytopes*, CCC 2021 / Israel J. Math 2023 ✓ — https://users.math.cas.cz/~hrubes/PDFs/BirkNew4.pdf ; https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.CCC.2021.9 (Thm 1.4: σ/2 ≤ β ≤ σ−1 formalizes the shadow dictionary; ART_n: 2ⁿ shadow in dim 3n; **explicitly avoids Mulmuley's bitsize parameter** — footnotes 2–3; closest prior art to the draft note)
+- Grochow, *Unifying Known Lower Bounds via Geometric Complexity Theory* ✓ — https://arxiv.org/abs/1304.6333 (co-cites both; no knapsack content) ; his CSC 2429 Lecture #8 scribe notes (Toronto, 2014-03-12) ✓ — https://www.cs.toronto.edu/~toni/Courses/PvsNP/Lectures/lecture8.pdf (no knapsack content)
+- Aissi–McCormick–Queyranne, *Faster algorithms for parametric global minimum cuts*, IPCO 2020 ✓ — https://arxiv.org/abs/1911.11847 (co-cites both; algorithms only)
 - Pellissier–Seiller, *Unifying lower bounds for algebraic machines, semantically* ✓ — https://arxiv.org/abs/1811.06787 ; 2020 version: https://arxiv.org/abs/2002.10888
 - Murty, *Computational complexity of parametric linear programming*, Math. Prog. 19:213–219 (1980)
 - Zadeh, mincost-flow parametric construction (cited as [57] in Mulmuley)
