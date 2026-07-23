@@ -17,6 +17,7 @@ No one has connected Langlands to P vs NP directly, but Geometric Complexity The
 | [TECHNIQUE-MULMULEY-SHAH.md](TECHNIQUE-MULMULEY-SHAH.md) | Full-text extraction of the Mulmuley–Shah bitsize-hardening technique: the construction mechanism by mechanism, the transferable template, what breaks for knapsack, and the reading checklist for Carstensen 1983 |
 | [CARSTENSEN-1983-VERIFIED.md](CARSTENSEN-1983-VERIFIED.md) | **The payoff**: Carstensen's paper obtained and verified — her knapsack construction is natively poly-bitsize (Corollary 3), so the "one lemma" of open problem #1 was already proved in 1983; the unconditional PRAM lower bound is assembled modulo write-up caveats |
 | [DRAFT-KNAPSACK-PRAM-NOTE.md](DRAFT-KNAPSACK-PRAM-NOTE.md) | **The write-up**: paper-style draft of the theorem (Carstensen Cor. 3 + Mulmuley Thm 3.3 ⇒ unconditional m^{1/4} bound for exact knapsack), with the M-bookkeeping lemma, the Def-3.1 fit, the completed novelty sweep, and the ART_n successor problem |
+| [ART-N-BITSIZE.md](ART-N-BITSIZE.md) | **The second result**: the ART_n/SqOpt accounting — φ = 2ⁿ−1 exactly at bitsize O(n), unconditional √n PRAM bound (the method's maximum rate), and the structural finding that the √-barrier = quadratic-linearization cost |
 | [BIBLIOGRAPHY.md](BIBLIOGRAPHY.md) | Every source used, organized by thread, with access notes |
 
 ## Related artifacts (outside this repo)
