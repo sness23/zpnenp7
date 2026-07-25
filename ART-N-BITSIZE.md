@@ -48,8 +48,8 @@ So the √-barrier in Carstensen's construction (and in HY's COR_n, dimension n�
 
 ## 5. Remaining checks before claiming
 
-1. Same status as the knapsack note: the application of Thm 3.3 is statement-level (his §4–5 proof not line-audited) — one expert pass wanted for both notes together.
-2. Murty 1980 sparsity check (§3 caveat) — affects only the "first at this rate" phrasing, not the theorem.
+1. ~~Same status as the knapsack note: the application of Thm 3.3 is statement-level (his §4–5 proof not line-audited)~~ **Done 2026-07-23** — [AUDIT-MULMULEY-THM33.md](AUDIT-MULMULEY-THM33.md): the proof uses only the Def-3.1 interface; bonus, the audit's ρ ≤ 4μ² fact shows SqOpt's Θ(n)-bit breakpoints meet the intrinsic Ω(log ρ) floor — optimal in a second sense. One expert pass still wanted for both notes together.
+2. Murty 1980 sparsity check — sharpened by the 2025 survey (his LP: n_R variables, n_R/2 constraints, 2^{n_R/2} breakpoints, RHS-parametric + duality; matrix density unstated): resolution needs Murty 1980 itself (DOI 10.1007/BF01581642, Springer paywall). Affects only the "first at this rate" phrasing, not the theorem.
 3. Novelty: HY's Remark 3.8 asserts σ(ART_n) = 2ⁿ but (their footnotes 2–3) they do no bitsize accounting and never touch Mulmuley's theorem with it; nothing in the nine-paper co-citation sweep does either. The parametrization, ledger, exactness observation, PRAM corollary, and the linearization analysis in §4 appear to be new. (One more targeted search worth doing before any public claim: papers citing HY 2021 — the paper is young; check nobody has since run the Mulmuley connection.)
 
 ## 6. Relation to the knapsack note
