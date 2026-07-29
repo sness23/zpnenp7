@@ -1,5 +1,7 @@
 # DRAFT — An unconditional lower bound for exact knapsack in the PRAM model without bit operations
 
+> **Superseded as presentation of record by [MERGED-NOTE.md](MERGED-NOTE.md)** (2026-07-26), which presents both theorems in one document. This file keeps the discovery-order detail and full verification trail for Theorem A.
+
 *Working draft, 2026-07-19. Status: all ingredients verified against primary sources; novelty sweep completed (see §6). 2026-07-23: the Thm 3.3 application is now **proof-audited**, not just statement-level — see [AUDIT-MULMULEY-THM33.md](AUDIT-MULMULEY-THM33.md) (the proof consumes only the Def-3.1/homogeneity/integrality interface, each ingredient at an identified step). Not yet checked by a human expert.*
 
 ## Abstract

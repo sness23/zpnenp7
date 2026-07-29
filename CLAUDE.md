@@ -20,6 +20,7 @@ The five files are views of the same investigation, organized differently:
 - **DRAFT-KNAPSACK-PRAM-NOTE.md** — paper-style draft of the resulting theorem (unconditional m^{1/4} PRAM-without-bit-ops bound for exact knapsack), with the completed novelty sweep and the ART_n successor problem.
 - **ART-N-BITSIZE.md** — the second result: SqOpt (optimization over ART_n) with exact parametric complexity 2ⁿ−1 at bitsize O(n), the √n PRAM bound, and the linearization explanation of the √-barrier.
 - **AUDIT-MULMULEY-THM33.md** — proof audit of Mulmuley §§4–5 upgrading both results to proof-audited applications; contains the ρ ≤ 4μ² intrinsic-bitsize fact.
+- **MERGED-NOTE.md** — the consolidated paper-style presentation of record (both theorems, the linearization analysis, discussion); the two single-theorem drafts remain as verification trails.
 - **BIBLIOGRAPHY.md** — every source, organized by thread, with access notes.
 
 The **thread numbering (0–6) is shared across FINDINGS.md, BIBLIOGRAPHY.md, and OPEN-PROBLEMS.md** — keep it consistent when editing any of them. NARRATIVE.md is organized by conversation *rounds* instead.

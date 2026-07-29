@@ -1,5 +1,7 @@
 # ART_n with the bitsize done — a maximum-rate parametric lower bound, and where the √-barrier actually comes from
 
+> **Superseded as presentation of record by [MERGED-NOTE.md](MERGED-NOTE.md)** (2026-07-26). This file keeps the discovery-order detail and full verification trail for Theorem B.
+
 *2026-07-21. The successor problem from DRAFT-KNAPSACK-PRAM-NOTE.md §7, executed. All computations verified by hand against HY's definition (shadows2021.pdf, Remark 3.8).*
 
 ## 1. The problem

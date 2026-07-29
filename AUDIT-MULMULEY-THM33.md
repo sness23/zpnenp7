@@ -24,7 +24,7 @@
 ## Extra facts the audit surfaced
 
 1. **ρ ≤ 4μ², i.e., β ≥ (log ρ)/2 − 1 intrinsically**: a parametrization can never have more than ~4^β breakpoints, because ρ segments force ρ−1 distinct vertex x-coordinates, all rationals of bitsize ≤ β. Consequences: (a) **SqOpt's ledger is optimal in a second sense** — its Θ(n)-bit breakpoints meet the Ω(log ρ) floor for ρ = 2ⁿ−1; (b) for the sharpened knapsack question, 2^Ω(m) breakpoints would *require* Ω(m)-bit breakpoint coordinates — poly bitsize suffices, so no obstruction from this side; (c) the absolute ceiling is φ(n, β) ≤ 4^{β+1}.
-2. Theorem 4.1 is stronger than Thm 3.3's headline: the trade-off form log φ/(b·log p) time with p processors — worth quoting in a merged write-up.
+2. Theorem 4.1 is stronger than Thm 3.3's headline: the trade-off form log φ/(b·log p) time with p processors — **but only for the *linear* PRAM** (grep-confirmed: Thm 5.7, the full model, states only the √ form). A merged write-up may quote the trade-off for the linear PRAM and must use the √ form for the full model.
 3. The nonuniformity remark after Thm 5.6: the machine only needs to be correct *on the parametrized family* — the lower bound is nonuniform w.r.t. the parametrization, stronger than stated.
 4. The "arithmetic linear PRAM" aside (§4.3 Remark): if running time may not depend on bitlengths at all, the bound needs no bitsize control (δ ≥ ρ outright) — this is the regime Hrubeš–Yehudayoff implicitly work in, which is exactly why they could avoid the bitsize parameter and why our accounting is the missing piece, not a triviality they skipped.
 
