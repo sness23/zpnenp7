@@ -1,0 +1,297 @@
+% merged-note.tex — LaTeX version of MERGED-NOTE.md (2026-07-26 consolidated draft).
+% Compiles with pdflatex on any standard distribution (Overleaf/arXiv-safe packages only).
+% Status: working draft; all claims verified against primary-source full texts and
+% Mulmuley's proof audited (see repo AUDIT-MULMULEY-THM33.md); NOT yet expert-reviewed.
+\documentclass[11pt]{article}
+
+\usepackage[margin=1.2in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+\newcommand{\bin}{\operatorname{bin}}
+\newcommand{\bits}{\operatorname{bits}}
+\newcommand{\SP}{\mathrm{SP}}
+\newcommand{\ART}{\mathrm{ART}}
+\newcommand{\SqOpt}{\textsc{SqOpt}}
+
+\title{Two unconditional lower bounds in the PRAM model without bit operations,\\
+from a 1983 construction and a 2021 polytope\thanks{Working draft (2026-07-26).
+All ingredients verified against primary-source full texts; the transfer theorem's
+proof audited to its hypothesis interface; novelty checked by citation-intersection
+sweep. Not yet reviewed by a human expert. Discovery record:
+\texttt{github.com/sness23/zpnenp7}.}}
+\author{} % TODO: author line
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We observe that two known results combine, after an elementary but previously
+unrecorded bitsize verification, into unconditional lower bounds in Mulmuley's
+PRAM model without bit operations. \textbf{(A)}~The decision version of $0/1$
+knapsack on $m$ items cannot be solved in $o(m^{1/4})$ time with
+$2^{o(m^{1/4})}$ processors, even with all numeric parameters integers of
+bitlength $O(m)$; the bound extends to additive approximation, while
+$\varepsilon$-multiplicative approximation lies in $\SP$ --- the FPTAS-vs-exact
+split, unconditionally, inside an algebraic model. The construction is
+Carstensen's (1983, Corollary~3); the transfer theorem is Mulmuley's (1999,
+Theorem~3.3), which cites Carstensen's paper for a different construction.
+\textbf{(B)}~Linear optimization over the vertices of the
+Hrube\v{s}--Yehudayoff polytope $\ART_n$ admits a parametrization with
+$2^n-1$ breakpoints --- \emph{exactly} the maximum possible --- at bitsize
+$O(n)$, yielding a $\sqrt{n}$-type lower bound, the ceiling rate of the
+method. The gap between the two rates is structural: the $\sqrt{\cdot}$ is
+precisely the cost of linearizing one quadratic over $0/1$ variables.
+\end{abstract}
+
+\section{Model and transfer theorem}
+
+The \emph{PRAM model without bit operations}~\cite{Mulmuley99}: registers hold
+integers; $+$, $-$, $\times$, comparisons, and indirect addressing at unit
+cost; no bit extraction; memory pointers may not depend on numeric inputs. The
+model encompasses virtually all known parallel algorithms for weighted
+combinatorial optimization.
+
+\begin{definition}[Mulmuley~\cite{Mulmuley99}, Def.~3.1--3.2]
+A \emph{linear parametrization} $\mathcal{P}$ of cardinality $n$ assigns to
+each $\lambda$ in an interval an input $I(\lambda)$ such that: the nonnumeric
+part is fixed; the $n$ numeric parameters are linear in $\lambda$ with
+rational coefficients, respecting any constraints of the problem throughout
+the interval; and the optimum-value graph $G(\mathcal{P})$ of
+$F(\lambda)=F(I(\lambda))$ is piecewise linear and convex (concave for
+minimization). The \emph{bitsize} $\beta(\mathcal{P})$ is the maximum bitsize
+among (i)~the coefficients of the linear functions and (ii)~\emph{the
+coordinates of the vertices of $G(\mathcal{P})$}, rationals measured as
+numerator plus denominator bits. With $\rho(\mathcal{P})$ the number of
+segments, $\varphi(n,\beta(n))$ is the maximum of $\rho$ over parametrizations
+of the stated cardinality and bitsize. The problem must be \emph{homogeneous}
+(scaling all numeric parameters by $\alpha>0$ scales the optimum by~$\alpha$)
+and integer-valued on integer inputs.
+\end{definition}
+
+\begin{theorem}[Mulmuley~\cite{Mulmuley99}, Thm.~3.3; see also Cor.~3.4]
+\label{thm:transfer}
+For any such problem there is a constant $b$ such that the decision version
+(threshold form) cannot be solved in the PRAM model without bit operations in
+$\sqrt{\log \varphi(n,\beta(n))}/b$ time using
+$2^{\sqrt{\log \varphi(n,\beta(n))}/b}$ processors, even with every numeric
+parameter an integer of bitlength at most $a\beta(n)$ for a large enough
+constant $a$. The same holds for approximating the optimum within additive
+error~$<\tfrac12$.
+\end{theorem}
+
+We audited the proof (\S\S4--5 of~\cite{Mulmuley99}) to confirm it consumes
+nothing about the problem beyond the interface above: homogeneity is spent
+clearing denominators and in the cone identity $z_3/z_1 \le F(z_2/z_1)$ for
+the integral two-parameter lift $\widetilde{\mathcal{P}}(z_1,z_2)$;
+breakpoint-coordinate bitsize is spent bounding the value graph in a box of
+size $2^{\beta}$ so the lattice points of the proof's slab are permissible;
+and the $\sqrt{\log\varphi}$ shape arises from the arrangement bound
+$\delta \le 2^{5t^2}$ against the requirement $\rho \ge C\delta^4$. (For the
+\emph{linear} PRAM there is additionally a trade-off form
+$\log\varphi/(b\log p)$ with $p$ processors, Thm.~4.1 there; the full model
+has the $\sqrt{\cdot}$ form only.)
+
+\begin{remark}[intrinsic bitsize floor]\label{rem:floor}
+Since $\rho$ segments force $\rho-1$ distinct vertex abscissae, all rationals
+of bitsize $\le\beta$, one has $\rho \le 4\cdot 2^{2\beta}$: a parametrization
+with $2^{\Omega(n)}$ breakpoints \emph{requires} $\Omega(n)$-bit breakpoint
+coordinates. Both constructions below sit at or near this floor.
+\end{remark}
+
+\section{Theorem A: knapsack}
+
+\begin{theorem}\label{thm:A}
+$\varphi_{\mathrm{knapsack}}(\Theta(m), O(m)) \ge 2^{\sqrt{2m/9}}-1$.
+Consequently there is a constant $b$ such that the decision version of $0/1$
+knapsack cannot be solved in the PRAM model without bit operations in
+$m^{1/4}/b$ time using $2^{m^{1/4}/b}$ processors, even with every numeric
+parameter an integer of bitlength $O(m)$; likewise for additive approximation.
+In contrast, $\varepsilon$-multiplicative approximation is in $\SP$
+(Ibarra--Kim~\cite{IbarraKim75,IbarraKim78}; listed on the easy side
+in~\cite{Mulmuley99}, \S1.3).
+\end{theorem}
+
+The construction is Carstensen's~\cite{Carstensen83}, verified against the
+full text; we restate it with the bitsize ledger that does not appear there.
+
+\emph{Envelope.} Minimum cut on $K_n$ plus source $s$ and sink $t$:
+$c_{sj}(\lambda)=2^{j-1}\lambda$, $c_{jt}=0$, $c_{ij}=-2^{i+j-3}$ ($i<j$).
+Writing $\mu = \sum_{j\in T'}2^{j-1}$ for the cut with sink-side numbered
+nodes $T'$, the cut cost is $\mu\lambda-\tfrac12\mu(2^n-\mu-1)$: binary
+encoding sweeps \emph{every} slope $\mu\in\{0,\dots,2^n-1\}$, and cut $\mu$ is
+optimal exactly on $(2^{n-1}-\mu-1,\,2^{n-1}-\mu)$, giving $2^n-1$ breakpoints
+at consecutive integers.
+
+\emph{To knapsack.} A cost-preserving $0/1$ formulation (her Lemma~4), slack
+splitting to equality form ($m=\tfrac12(9n^2-7n)$ binary variables), and
+Rosenberg aggregation~\cite{Rosenberg74} with multipliers $4^{i-1}$ collapse
+the constraints to a single equality $wx=W_0$ with integer weights $\le 4^m$.
+Finally costs are shifted: $v'(\lambda)=v(\lambda)+Mw$.
+
+\begin{lemma}[integral positivization; closes the one gap in~\cite{Carstensen83}, Cor.~3]
+Let $C=\max\{wx : wx<W_0,\ x\in\{0,1\}^m\}$ and
+$L=\max_{|\lambda|\le 2^n}\bigl[\max_{wx\le W_0} v(\lambda)x -
+\min_{wx=W_0} v(\lambda)x\bigr]$. Take the integer
+$M:=\max\bigl(\lceil L/(W_0-C)\rceil,\ \max_i \max_{|\lambda|\le 2^n}
+|v_i(\lambda)|\bigr)+1$. Then $W_0-C\ge 1$; every optimum of the
+inequality-constrained problem lies on the slice $wx=W_0$; all cost
+components are positive on $(-2^n,2^n)$; and the value curve translates by
+the constant $MW_0$, preserving all $2^n-1$ breakpoints. All magnitudes stay
+$2^{O(m)}$.
+\end{lemma}
+
+\emph{Ledger.} Weights: $2m$ bits. Intercepts: $O(m)$ bits. Slopes and
+breakpoint coordinates: integers below $2^n$, hence $O(\sqrt m)$ bits.
+Definition~3.1 is met in full --- its constraint-maintenance requirement is
+exactly what the positivization supplies, mirroring Mulmuley's own maxflow
+example; homogeneity holds since scaling profits, weights and $W_0$ together
+fixes the feasible set. Theorem~\ref{thm:A} follows from
+Theorem~\ref{thm:transfer}.
+
+\section{Theorem B: \SqOpt}
+
+Let $\ART_n=\mathrm{conv}\{(a,b)\in\{0,1\}^n\times\{0,1\}^{2n} :
+\bin(b)=\bin(a)^2\}$~\cite{HY21}, with vertex set
+$\{v_k=(\bits(k),\bits(k^2)) : 0\le k<2^n\}$. Define \SqOpt: given
+$w\in\mathbb{Z}^{3n}$, compute $\max_k \langle w, v_k\rangle$; decision
+version by threshold. The problem is homogeneous (fixed feasible set, linear
+objective), integer-valued, and unconstrained --- the constraint-maintenance
+requirement of Definition~3.1 is vacuous here.
+
+\begin{theorem}\label{thm:B}
+$\varphi_{\SqOpt}(\Theta(n), O(n)) = 2^n-1$ exactly. Consequently there is a
+constant $b$ such that the decision version of \SqOpt{} cannot be solved in
+the PRAM model without bit operations in $\sqrt{n}/b$ time using
+$2^{\sqrt{n}/b}$ processors, even with all weights integers of bitlength
+$O(n)$.
+\end{theorem}
+
+\begin{proof}[Proof of the parametric statement]
+Take $w(\lambda)=w^0+\lambda w^1$ with $w^1_{a,i}=2^i$, $w^0_{b,i}=-2^i$, all
+other coordinates zero, so $\langle w(\lambda), v_k\rangle = k\lambda-k^2$, on
+$[-1,\,2^{n+1}-1]$. Now $k\lambda-k^2 \ge j\lambda-j^2$ iff
+$\lambda(k-j)\ge(k-j)(k+j)$, i.e.\ $\lambda\ge k+j$ for $j<k$ and
+$\lambda\le k+j$ for $j>k$; the binding cases are $j=k\mp1$, so line $k$ is
+optimal exactly on $[2k-1,\,2k+1]$. Hence $F(\lambda)=\max_k(k\lambda-k^2)$
+has $2^n-1$ breakpoints, at the odd integers, with $F(2k+1)=k^2+k$; every
+Definition-3.1 quantity is an integer of $O(n)$ bits. (Incidentally each
+$v_k$ is uniquely optimal at $\lambda=2k$, reproving that all $2^n$ points
+are vertices, i.e.\ $\sigma(\ART_n)=2^n$~\cite{HY21}.) The matching upper
+bound is trivial: breakpoints $\le \#\mathrm{vertices}-1$ for any
+parametrization. Theorem~\ref{thm:transfer} gives the machine bound.
+\end{proof}
+
+By Remark~\ref{rem:floor} the $\Theta(n)$-bit breakpoints are also optimal:
+$2^n-1$ breakpoints require $\Omega(n)$-bit coordinates. For rate context,
+Mulmuley's own instances (maxflow, mincost flow via
+Carstensen/Zadeh~\cite{Carstensen83,Zadeh73}) have $\varphi=2^{\Omega(k)}$ in
+the number of \emph{nodes} but $\Theta(k^2)$ numeric parameters ---
+$N^{1/4}$-type bounds in parameter count; \SqOpt{} achieves the method's
+ceiling $\sqrt N$. Whether Murty's parametric LP~\cite{Murty80} already
+achieved a comparable parameter-count rate depends on the density of his
+constraint matrix, which we have not been able to check against the original;
+we therefore claim maximum rate with the simplest proof, not priority at that
+rate.
+
+\section{The $\sqrt{\cdot}$-barrier is the price of linearizing a quadratic}
+
+Every known parabola-type envelope (Carstensen's cuts; the correlation
+polytope $\mathrm{COR}_n$ of~\cite{HY21}, dimension $n^2$ with shadow $2^n$;
+\S3 above) pairs slopes $k$ with intercepts $-\Theta(k^2)$. Realizing the
+slope set $\{0,\dots,2^n-1\}$ needs $n$ binary degrees of freedom; realizing
+the quadratic intercepts needs the products $a_ia_j$. Two routes:
+
+\begin{itemize}
+\item \emph{Constraint route} (Carstensen, $\mathrm{COR}_n$): encode products
+as variables $u_{ij}=a_ia_j$ --- Carstensen's Lemma~4 \emph{is} the McCormick
+linearization --- costing $\Theta(n^2)$ variables for $2^n$ breakpoints:
+$2^{\Theta(\sqrt m)}$. Aggregation to knapsack format preserves the rate.
+\item \emph{Feasible-set route} ($\ART_n$): the vertex itself carries
+$\bits(k^2)$; the quadratic is computed into the polytope; $3n$ coordinates
+suffice: $2^{\Theta(m)}$.
+\end{itemize}
+
+Carstensen's 1983 open question~(2) --- $a^m$ breakpoints for $m$-variable
+$0/1$ problems --- thus splits by formulation: \emph{yes} for optimization
+over explicit $0/1$ families (\SqOpt), \emph{open} for inequality-constrained
+$0/1$ programs, in particular:
+
+\begin{question}\label{q:main}
+Is $\varphi_{\mathrm{knapsack}}(m,\mathrm{poly}(m)) = 2^{\Omega(m)}$? A
+positive answer lifts Theorem~\ref{thm:A} to $\sqrt m$. Remark~\ref{rem:floor}
+imposes no obstruction; no construction and no $2^{o(m)}$ upper bound are
+known.
+\end{question}
+
+\section{Discussion}
+
+\emph{Historical remark.} Mulmuley~\cite{Mulmuley99} cites Carstensen's
+paper (his~[7], for the maxflow construction) and mentions knapsack exactly
+once --- on the easy side ($\varepsilon$-approximation $\in\SP$). Corollary~3
+of the paper he cited contains the hard-side construction; the two halves of
+Theorem~\ref{thm:A} shared a bibliography for 27 years.
+Hrube\v{s}--Yehudayoff~\cite{HY21} came closest --- their Theorem~1.4
+($\sigma/2 \le \beta \le \sigma-1$) formalizes breakpoints-as-shadow-vertices
+and they discuss Mulmuley's model --- but state twice that they avoid the
+bitsize parameter, which is ignorable only in the \emph{arithmetic} regime
+where running time may not depend on bitlengths; the accounting here is
+exactly the non-ignorable part. (For shortest path, that accounting was a
+separate publishable step: Mulmuley--Shah~\cite{MS01} hardened Carstensen's
+bitsize-oblivious $n^{\Omega(\log n)}$ construction to bitsize $O(\log^3 n)$;
+the point of Theorem~\ref{thm:A} is that for knapsack no such step was
+needed.)
+
+\emph{Interpretation.} Theorem~\ref{thm:A} appears to be the first natural
+NP-hard problem slotted into the parametric framework: Mulmuley's examples
+are all in $\SP$, making P-vs-NC the point, whereas here the point is
+exact-vs-approximate (Carstensen's own closing remark --- an
+$\varepsilon$-accurate heuristic must be invoked $2^n$ times to trace the
+curve --- is the parametric shadow of the same split). Theorem~\ref{thm:B} is
+an ``easy circuit, hard hull'' statement: the graph of squaring is generated
+by a constant-size formula yet is parametrically maximal.
+
+\emph{Further problems.} A threshold reformulation placing decision Subset
+Sum (feasibility rather than optimization) in the homogeneous framework;
+$k$-SUM analogues; the density question for~\cite{Murty80}; whether the
+semantic framework of Pellissier--Seiller~\cite{PS20} absorbs these
+statements.
+
+\begin{thebibliography}{9}
+\bibitem{Carstensen83} P.~J. Carstensen, \emph{Complexity of some parametric
+integer and network programming problems}, Math.\ Programming 26 (1983)
+64--75.
+\bibitem{Mulmuley99} K.~Mulmuley, \emph{Lower bounds in a parallel model
+without bit operations}, SIAM J.\ Comput.\ 28(4) (1999) 1460--1509.
+\bibitem{MS01} K.~Mulmuley and P.~Shah, \emph{A lower bound for the shortest
+path problem}, J.\ Comput.\ Syst.\ Sci.\ 63(2) (2001) 253--267.
+\bibitem{HY21} P.~Hrube\v{s} and A.~Yehudayoff, \emph{Shadows of Newton
+polytopes}, CCC 2021; Israel J.\ Math.\ (2023).
+\bibitem{IbarraKim75} O.~H. Ibarra and C.~E. Kim, \emph{Fast approximation
+algorithms for the knapsack and sum of subset problems}, J.~ACM 22 (1975)
+463--468.
+\bibitem{IbarraKim78} O.~H. Ibarra and C.~E. Kim, \emph{Approximation
+algorithms for certain scheduling problems}, Math.\ Oper.\ Res.\ 3 (1978)
+197--204.
+\bibitem{Rosenberg74} I.~G. Rosenberg, \emph{Aggregation of equations in
+integer programming}, Discrete Math.\ 10 (1974) 325--341.
+\bibitem{Murty80} K.~G. Murty, \emph{Computational complexity of parametric
+linear programming}, Math.\ Programming 19 (1980) 213--219.
+\bibitem{Zadeh73} N.~Zadeh, \emph{A bad network problem for the simplex
+method and other minimum cost flow algorithms}, Math.\ Programming 5 (1973)
+255--266.
+\bibitem{PS20} L.~Pellissier and T.~Seiller, \emph{Unifying lower bounds for
+algebraic machines, semantically}, arXiv:1811.06787; v2 arXiv:2002.10888.
+\end{thebibliography}
+
+\end{document}

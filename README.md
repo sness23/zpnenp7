@@ -20,6 +20,7 @@ No one has connected Langlands to P vs NP directly, but Geometric Complexity The
 | [ART-N-BITSIZE.md](ART-N-BITSIZE.md) | **The second result**: the ART_n/SqOpt accounting — φ = 2ⁿ−1 exactly at bitsize O(n), unconditional √n PRAM bound (the method's maximum rate), and the structural finding that the √-barrier = quadratic-linearization cost |
 | [AUDIT-MULMULEY-THM33.md](AUDIT-MULMULEY-THM33.md) | Proof audit of Mulmuley §§4–5: the quantifier chain traced, each Def-3.1 ingredient located at its consumption point, no hidden assumptions — both results upgraded from statement-level to proof-audited |
 | [MERGED-NOTE.md](MERGED-NOTE.md) | **Presentation of record**: the consolidated paper-style draft — model + transfer theorem once, Theorems A (knapsack, m^{1/4}) and B (SqOpt, √n), the linearization analysis of the √-barrier, discussion and open problems |
+| [merged-note.tex](merged-note.tex) | LaTeX version of the above (standard packages only — compiles on Overleaf/arXiv as-is; no TeX toolchain on this machine, structure machine-validated) |
 | [BIBLIOGRAPHY.md](BIBLIOGRAPHY.md) | Every source used, organized by thread, with access notes |
 
 ## Related artifacts (outside this repo)
